@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>MinimalApiVsControllers.ApiComparison-20260117-165108</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.13.12, Windows 11 (10.0.26200.7623)
+13th Gen Intel Core i5-1335U, 1 CPU, 12 logical and 10 physical cores
+.NET SDK 10.0.102
+  [Host]     : .NET 8.0.23 (8.0.2325.60607), X64 RyuJIT AVX2
+  DefaultJob : .NET 8.0.23 (8.0.2325.60607), X64 RyuJIT AVX2
+</code></pre>
+<pre><code></code></pre>
+
+<table>
+<thead><tr><th>Method       </th><th>Mean</th><th>Error</th><th>StdDev</th><th>Median</th><th>Ratio</th><th>RatioSD</th><th>Rank</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>MinimalApi_String</td><td>80.10 &mu;s</td><td>12.389 &mu;s</td><td>36.529 &mu;s</td><td>58.91 &mu;s</td><td>1.00</td><td>0.00</td><td>1</td><td>12.81 KB</td><td>1.00</td>
+</tr><tr><td>MinimalApi_JsonGet</td><td>93.49 &mu;s</td><td>1.769 &mu;s</td><td>1.655 &mu;s</td><td>93.36 &mu;s</td><td>0.73</td><td>0.04</td><td>2</td><td>14.71 KB</td><td>1.15</td>
+</tr><tr><td>Controller_JsonGet</td><td>115.37 &mu;s</td><td>2.084 &mu;s</td><td>3.306 &mu;s</td><td>115.70 &mu;s</td><td>1.03</td><td>0.43</td><td>3</td><td>20.04 KB</td><td>1.56</td>
+</tr><tr><td>Controller_String</td><td>115.48 &mu;s</td><td>2.291 &mu;s</td><td>2.897 &mu;s</td><td>116.25 &mu;s</td><td>0.87</td><td>0.08</td><td>3</td><td>18.36 KB</td><td>1.43</td>
+</tr><tr><td>Controller_JsonPost</td><td>124.97 &mu;s</td><td>2.476 &mu;s</td><td>3.782 &mu;s</td><td>124.69 &mu;s</td><td>1.04</td><td>0.39</td><td>4</td><td>26.11 KB</td><td>2.04</td>
+</tr><tr><td>MinimalApi_JsonPost</td><td>196.59 &mu;s</td><td>23.153 &mu;s</td><td>68.266 &mu;s</td><td>227.03 &mu;s</td><td>2.84</td><td>1.37</td><td>5</td><td>18.31 KB</td><td>1.43</td>
+</tr></tbody></table>
+</body>
+</html>
